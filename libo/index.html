@@ -365,7 +365,68 @@ button{-webkit-appearance:none;-webkit-touch-callout:none}
  #status{max-width:68px}h1{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.welcome i:after{animation:none}}
-</style></head><body>
+</style><style>#lux[aria-pressed=true]{color:#332718;background:var(--cream)}
+body.illuminance #ui{background:none;color:#fff}
+.illuminance #ui .bar{background:#161a1ef2;border-color:#fff4;backdrop-filter:none}
+.illuminance #ui h1,.illuminance #status{color:#fff;text-shadow:0px 1px 5px #000,0 0 13px #000}
+.illuminance #ui #scenes{background:#121619f7}
+.illuminance #hint{display:none}
+.illuminance{--raise:49px}
+.illuminance :is(#scenes,#focus,#zoom){margin-bottom:var(--raise)}
+#luxLegend{position:absolute;left:50%;transform:translateX(-50%);bottom:max(env(safe-area-inset-bottom,0px),9px);width:min(calc(100% - 2 * var(--edge)),1490px);background:#13171bfa;padding:6px;gap:10px;border:1px solid #fff3;border-radius:12px;box-shadow:0px 3px 15px #0003;color:#fff;z-index:3;line-height:1.1}
+#luxLegend[hidden]{display:none}
+#luxLegend strong{font-size:12px;white-space:nowrap;font-weight:500;padding-left:6px;display:flex;align-items:center;gap:5px}
+#luxLegend b{font-family:Arial,sans-serif;font-size:14px}
+#luxLegend .bands{display:grid;grid-template-columns:repeat(27,1fr);flex:1;min-width:0;border-radius:6px;overflow:hidden}
+.bands span{position:relative;display:grid;place-items:center;min-width:0;height:28px;font:600 clamp(10px,.87vw,13px)/1 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.bands i{font-style:normal}
+#luxLegend svg{width:16px;height:16px;flex:none;transition:transform .15s}
+.legendOpen #luxLegend svg{transform:rotate(180deg)}
+#luxLegend small{display:none;text-align:left}
+.legendOpen #luxLegend{flex-wrap:wrap;row-gap:7px}
+.legendOpen #luxLegend small{display:block;width:100%;font-size:12px;line-height:1.55;color:#e0e5e9;padding-left:5px}
+.legendOpen{--raise:78px}
+@media(max-width:1150px) and (min-width:761px),(orientation:landscape) and (max-width:1150px){
+ #focus{flex-direction:column;border-radius:21px;align-items:stretch}#focus button{justify-content:flex-start;height:34px;font-size:12px;padding:0 10px}
+}
+@media(max-width:450px) and (orientation:portrait){
+ #focus button{padding-inline:9px;font-size:12px}#focus button svg{display:none}
+ #zoom button{width:34px}
+}
+@media(max-width:350px) and (orientation:portrait){
+ #focus button{padding-inline:6px}#zoom button{width:31px}
+}
+@media(max-width:1130px){
+ #luxLegend{padding:5px;gap:5px;border-radius:10px}
+ #luxLegend strong{padding-left:1px;font-size:11px}
+ #luxLegend .bands{overflow:visible}
+ #luxLegend:not([aria-expanded=true]) .bands{padding-bottom:15px}
+ #luxLegend:not([aria-expanded=true]) .bands span{height:13px}
+ #luxLegend:not([aria-expanded=true]) .bands i{position:absolute;top:16px;color:white;font-size:10px}
+ #luxLegend:not([aria-expanded=true]) .bands span:not(.main) i{display:none}
+ .legendOpen #luxLegend .bands{grid-template-columns:repeat(9,1fr);border-radius:5px;overflow:hidden}
+ .legendOpen .bands span{height:23px;font-size:11px}
+ .legendOpen{--raise:112px}
+ .legendOpen #luxLegend small{font-size:11px}
+}
+@media(max-width:650px){
+ #luxLegend strong span{display:none}
+ #luxLegend:not([aria-expanded=true]) .bands .fine i{display:none}
+ .legendOpen{--raise:135px}
+ .legendOpen #luxLegend .bands span{font-size:10px}
+ #luxLegend{gap:9px}
+}
+@media(max-width:405px){
+ .legendOpen #luxLegend{padding:5px;gap:4px}
+ .legendOpen #luxLegend svg{display:none}
+ .legendOpen #luxLegend small{font-size:10px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #luxLegend{bottom:max(4px,env(safe-area-inset-bottom,0px));padding:4px 7px}
+ .illuminance{--raise:43px}.legendOpen{--raise:107px}
+ .legendOpen .bands span{height:20px}
+ .legendOpen #luxLegend small{font-size:10px}
+}</style></head><body>
 <canvas id="room" aria-label="丽柏客房 360° 全景，拖动旋转，滚轮或双指缩放"></canvas>
 <div id="veil"></div>
 <div id="ui"><div id="labels" hidden><svg id="rays" aria-hidden="true"></svg></div>
@@ -382,7 +443,7 @@ button{-webkit-appearance:none;-webkit-touch-callout:none}
 </div>
 <button id="pin" hidden><span></span><b><svg viewBox="0 0 24 24"><path d="M5 15l7-6 7 6"/></svg></b></button>
 <button id="deskPin" aria-label="移至书桌窗边" hidden><span>移至书桌窗边</span><b><svg viewBox="0 0 24 24"><path d="M5 15l7-6 7 6"/></svg></b></button>
-<div id="focus" class="bar"><button id="near" aria-expanded="false" aria-haspopup="dialog" aria-controls="details" title="查看灯光节点大样"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM8 20V4m0 9h13M3 8h5M13 13V8h4v5"/></svg>看细节</button><button id="layers" aria-pressed="false" aria-controls="labels" title="显示或隐藏灯具标注"><svg viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>灯具图层</button></div>
+<div id="focus" class="bar"><button id="near" aria-expanded="false" aria-haspopup="dialog" aria-controls="details" title="查看灯光节点大样"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM8 20V4m0 9h13M3 8h5M13 13V8h4v5"/></svg>看细节</button><button id="layers" aria-pressed="false" aria-controls="labels" title="显示或隐藏灯具标注"><svg viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>灯具图层</button><button id="lux" aria-pressed="false" aria-controls="luxLegend" title="室内表面照度伪色图"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M4 16v-4h3v4zM10.5 16V8h3v8zM17 16V4h3v12z"/></svg>伪色图</button></div><button type="button" id="luxLegend" hidden aria-expanded="false" title="展开或收起照度分档与说明" aria-label="室内表面照度，单位勒克斯。展开或收起完整分档与说明"><strong><span>表面照度</span><b>lx</b></strong><span class="bands"><span class="main" style="background:rgb(0,0,0);color:#fff" data-lx="0.1"><i>0.1</i></span><span class="" style="background:rgb(34,0,43);color:#fff" data-lx="0.2"><i>0.2</i></span><span class="" style="background:rgb(0,0,64);color:#fff" data-lx="0.3"><i>0.3</i></span><span class="" style="background:rgb(64,0,66);color:#fff" data-lx="0.5"><i>0.5</i></span><span class="" style="background:rgb(103,0,61);color:#fff" data-lx="0.75"><i>0.75</i></span><span class="main" style="background:rgb(125,0,132);color:#fff" data-lx="1"><i>1</i></span><span class="" style="background:rgb(134,64,255);color:#fff" data-lx="2"><i>2</i></span><span class="" style="background:rgb(152,50,157);color:#fff" data-lx="3"><i>3</i></span><span class="main fine" style="background:rgb(111,96,255);color:#060808" data-lx="5"><i>5</i></span><span class="" style="background:rgb(0,68,255);color:#fff" data-lx="7.5"><i>7.5</i></span><span class="" style="background:rgb(56,143,255);color:#060808" data-lx="10"><i>10</i></span><span class="main" style="background:rgb(114,168,255);color:#060808" data-lx="20"><i>20</i></span><span class="" style="background:rgb(0,255,255);color:#060808" data-lx="30"><i>30</i></span><span class="main fine" style="background:rgb(0,195,167);color:#060808" data-lx="50"><i>50</i></span><span class="" style="background:rgb(28,255,170);color:#060808" data-lx="75"><i>75</i></span><span class="main" style="background:rgb(0,255,0);color:#060808" data-lx="100"><i>100</i></span><span class="" style="background:rgb(115,219,0);color:#060808" data-lx="200"><i>200</i></span><span class="main fine" style="background:rgb(84,222,118);color:#060808" data-lx="300"><i>300</i></span><span class="" style="background:rgb(222,255,84);color:#060808" data-lx="500"><i>500</i></span><span class="main" style="background:rgb(255,255,0);color:#060808" data-lx="750"><i>750</i></span><span class="" style="background:rgb(255,220,137);color:#060808" data-lx="1000"><i>1000</i></span><span class="main fine" style="background:rgb(255,178,34);color:#060808" data-lx="2000"><i>2000</i></span><span class="" style="background:rgb(255,136,0);color:#060808" data-lx="3000"><i>3000</i></span><span class="main fine" style="background:rgb(255,0,0);color:#060808" data-lx="5000"><i>5000</i></span><span class="" style="background:rgb(255,87,70);color:#060808" data-lx="7500"><i>7500</i></span><span class="" style="background:rgb(255,147,152);color:#060808" data-lx="10000"><i>10000</i></span><span class="main" style="background:rgb(225,225,225);color:#060808" data-lx="15000"><i>15000</i></span></span><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg><small>DIALux evo · 室内表面照度（lx）　不计室外光。化妆镜与电视未单独计入光通量。总关为 0 lx。</small></button>
 <nav id="scenes" class="bar" aria-label="床头灯光场景">
 <button id="bright"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>明亮</button>
 <button id="warm"><svg viewBox="0 0 24 24"><path d="M7.5 4h9l3 9h-15zM12 13v7m-4 0h8M7 16l-2 2m12-2 2 2"/></svg>温馨</button>
@@ -517,7 +578,7 @@ function upload(img,key,place){
    if(!gl)return {key,place,w,h,raw:c.getImageData(0,0,w,h).data}
  }
  let tex=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex);
- for(const [tag,v] of [[gl.TEXTURE_WRAP_S,(w&(w-1))?gl.CLAMP_TO_EDGE:gl.REPEAT],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,tag,v);
+ for(const [tag,v] of [[gl.TEXTURE_WRAP_S,(w&(w-1))?gl.CLAMP_TO_EDGE:gl.REPEAT],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,isLux(key)?gl.NEAREST:gl.LINEAR],[gl.TEXTURE_MAG_FILTER,isLux(key)?gl.NEAREST:gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,tag,v);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,b||img);
  if(gl.getError()!==gl.NO_ERROR){gl.deleteTexture(tex);if(limit>2048){limit>>=1;return upload(img,key,place)}throw Error('texture')}
  return {key,place,tex,w,h}
@@ -587,7 +648,31 @@ function update(){
  $('deskPin').hidden=true;pin.firstElementChild.textContent='移至'+places[view===0?1:0];
  pin.setAttribute('aria-label','移至'+places[view===0?1:0]);
 }
-const target=()=>view+'_'+keypad.variant;
+Object.assign(files,{"lux_0_bright":{"mobile":"lux/4k/0_bright.webp?v=0d0de55dc9","desktop":"lux/8k/0_bright.webp?v=6f1d3473b3"},"lux_1_bright":{"mobile":"lux/4k/1_bright.webp?v=d342877f64","desktop":"lux/8k/1_bright.webp?v=6b9751cb8c"},"lux_2_bright":{"mobile":"lux/4k/2_bright.webp?v=53748d31b4","desktop":"lux/8k/2_bright.webp?v=261bfd431b"},"lux_0_warm100":{"mobile":"lux/4k/0_warm100.webp?v=ce8d3403a6","desktop":"lux/8k/0_warm100.webp?v=b5271ee5aa"},"lux_1_warm100":{"mobile":"lux/4k/1_warm100.webp?v=a61bae50b2","desktop":"lux/8k/1_warm100.webp?v=709949ec05"},"lux_2_warm100":{"mobile":"lux/4k/2_warm100.webp?v=7304ce6337","desktop":"lux/8k/2_warm100.webp?v=71ecb987b6"},"lux_0_warm0":{"mobile":"lux/4k/0_warm0.webp?v=1c68d8608b","desktop":"lux/8k/0_warm0.webp?v=8ab5fddece"},"lux_1_warm0":{"mobile":"lux/4k/1_warm0.webp?v=92fe682c96","desktop":"lux/8k/1_warm0.webp?v=6e2f945440"},"lux_2_warm0":{"mobile":"lux/4k/2_warm0.webp?v=88d3640939","desktop":"lux/8k/2_warm0.webp?v=9dfd06660d"},"lux_0_bath":{"mobile":"lux/4k/0_bath.webp?v=25a73e490b","desktop":"lux/8k/0_bath.webp?v=af61ac3098"},"lux_1_bath":{"mobile":"lux/4k/1_bath.webp?v=c5e099cfe4","desktop":"lux/8k/1_bath.webp?v=a191644c6a"},"lux_2_bath":{"mobile":"lux/4k/2_bath.webp?v=2ea6bfbcfd","desktop":"lux/8k/2_bath.webp?v=8b9d3d76ca"},"lux_0_night":{"mobile":"lux/4k/0_night.webp?v=aef24d87ea","desktop":"lux/8k/0_night.webp?v=cfafb142b8"},"lux_1_night":{"mobile":"lux/4k/1_night.webp?v=16f92c523c","desktop":"lux/8k/1_night.webp?v=80a057cab3"},"lux_2_night":{"mobile":"lux/4k/2_night.webp?v=eba2856da1","desktop":"lux/8k/2_night.webp?v=bf0bb7e984"},"lux_0_bath0":{"mobile":"lux/4k/0_bath0.webp?v=9ffda78424","desktop":"lux/8k/0_bath0.webp?v=ff512bb5af"},"lux_1_bath0":{"mobile":"lux/4k/1_bath0.webp?v=9a996b9610","desktop":"lux/8k/1_bath0.webp?v=ccfdb8314a"},"lux_2_bath0":{"mobile":"lux/4k/2_bath0.webp?v=a94117804f","desktop":"lux/8k/2_bath0.webp?v=d5a680e279"}});
+files.lux_0_off=files["0_off"];
+files.lux_1_off=files["1_off"];
+files.lux_2_off=files["2_off"];
+let luxMode=false;
+const isLux=key=>key.startsWith('lux_');
+const target=()=>(luxMode?'lux_':'')+view+'_'+keypad.variant;
+const luxKey=$('lux'),luxLegend=$('luxLegend');
+function luxSync(){
+ const visible=isLux(front.key);
+ document.body.classList.toggle('illuminance',visible);
+ luxLegend.hidden=!visible;
+ if(!visible)luxLegend.setAttribute('aria-expanded','false');
+ document.body.classList.toggle('legendOpen',visible&&luxLegend.getAttribute('aria-expanded')==='true');
+}
+luxKey.onclick=()=>{
+ toolsOff();stop();luxMode=!luxMode;
+ luxKey.setAttribute('aria-pressed',String(luxMode));
+ change();
+};
+luxLegend.onclick=()=>{
+ const open=luxLegend.getAttribute('aria-expanded')!=='true';
+ luxLegend.setAttribute('aria-expanded',String(open));luxSync();paint();
+};
+document.addEventListener('keydown',evt=>{if(evt.key==='Escape'&&document.body.classList.contains('legendOpen'))luxLegend.click()});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // Load a full 4K panorama first, then replace visible detail from the original 8K source. Keep network buffers, not decoded textures, in the small on-device cache.
 const touchDevice=matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints>0 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
@@ -637,7 +722,7 @@ async function imageFor(url,job,priority,reload=false){
  }catch(error){if(bin.delete(url))cacheBytes-=data.size;throw error}
  finally{URL.revokeObjectURL(local)}
 }
-function warmNearby(place,id){
+function warmNearby(place,id){if(luxMode)return;
  clearTimeout(futureTimer);
  futureTimer=setTimeout(async()=>{
    if(lightData()||document.hidden||id!==req||navigator.connection?.effectiveType==='3g')return;
@@ -739,11 +824,11 @@ async function change(point=null){
      }
      drop(front);front=next;viewed=place;pose(point||positions[place]);draw(performance.now());
      veil.style.transition='opacity .32s ease';veil.style.opacity=0;
-   }else if(key!==front.key){
+   }else if(isLux(key)||isLux(front.key)){drop(front);front=next;if(point)pose(point)}else if(key!==front.key){
      back=next;fadeStart=Math.max(started,performance.now()-360);duration=2000
    }else{drop(front);front=next;if(point)pose(point)}
-   clearTimeout(busyTimer);loading=false;ready=true;$('busy').hidden=true;$('load').hidden=true;paint();
-   if(black||phone||!gl||next.tier==='desktop')qualityDone(id,false);
+   clearTimeout(busyTimer);loading=false;ready=true;luxSync();$('busy').hidden=true;$('load').hidden=true;paint();
+   if(black||phone||!gl||(isLux(key)&&!canUseFull)||next.tier==='desktop')qualityDone(id,false);
    else {
      qualityTimer=setTimeout(()=>{if(id===req)progress('正在载入 8K 细节')},420);
      sharpen(key,place,id,job)
@@ -813,7 +898,7 @@ function visibleTiles(cap){
  }
  return [...weight.keys()].sort((x,y)=>weight.get(x)-weight.get(y)).slice(0,cap)
 }
-function streamTiles(key,id,job){
+function streamTiles(key,id,job){if(isLux(key))return qualityDone(id,false);
  if(!gl||gl.getParameter(gl.MAX_TEXTURE_SIZE)<3168)return qualityDone(id,false);
  const cols=gl.getParameter(gl.MAX_TEXTURE_SIZE)>=4224?4:3;
  stream={key,id,job,cols,want:[],pending:new Set(),errors:new Set(),last:'',timer:0,done:false};
@@ -1089,12 +1174,12 @@ function crosses(x,y,u,v,a,b,c,d){
 }
 function drawLabels(a,b,g,t,w,h,m,n){
  if(!markersOn||viewed<0)return;
- const projectKey=[viewed,yaw,pitch,zoom,w,h,pin.hidden,$('deskPin').hidden].join();
+ const projectKey=[luxLegend.hidden,luxLegend.getAttribute("aria-expanded"),viewed,yaw,pitch,zoom,w,h,pin.hidden,$('deskPin').hidden].join();
  if(lastProjection===projectKey)return;
  lastProjection=projectKey;
  if(measured!==[w,h].join())measureLabels(w,h);
  const seen=[],busy=occupied.slice(),buffer=w<800||h<500?4:7;
- if(!pin.hidden)busy.push(boxOf(pin));if(!$('deskPin').hidden)busy.push(boxOf($('deskPin')));
+ if(!luxLegend.hidden)busy.push(boxOf(luxLegend));if(!pin.hidden)busy.push(boxOf(pin));if(!$('deskPin').hidden)busy.push(boxOf($('deskPin')));
  const [cx,cy,cz]=fixtures.cameras[viewed];
  function project([px,py,pz]){
   const x=px-cx,y=py-cy,z=pz-cz,D=x*a+y*b,l=D*g+z*t;
