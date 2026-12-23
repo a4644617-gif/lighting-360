@@ -507,7 +507,7 @@ function shaderInit(){
  gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
  for(const id of ['f','r','u','t0','t1','k','detailTable','detailAtlas','cols'])loc[id]=gl.getUniformLocation(program,id);
  gl.uniform1i(loc.t0,0);gl.uniform1i(loc.t1,1);
- limit=Math.min(compact?4096:8192,gl.getParameter(gl.MAX_TEXTURE_SIZE))
+ limit=Math.min(mobileGPU?4096:8192,gl.getParameter(gl.MAX_TEXTURE_SIZE))
 }
 function upload(img,key,place){
  let w=img.width,h=img.height,b;
@@ -592,6 +592,9 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // Load a full 4K panorama first, then replace visible detail from the original 8K source. Keep network buffers, not decoded textures, in the small on-device cache.
 const touchDevice=matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints>0 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 const compact=touchDevice||Math.max(innerWidth,innerHeight)<1024;
+const phone=!!navigator.userAgentData?.mobile||/iPhone|iPod|Windows Phone|Android.*Mobile/i.test(navigator.userAgent)||
+ (matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700);
+const mobileGPU=phone||(/iPad|Android/i.test(navigator.userAgent)||(/Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1));
 // WebKit may drop its composited WebGL layer when changing the backing store on rotation.
 // Keep the render surface stable and project using the live CSS dimensions in camera().
 const stableSurface=/AppleWebKit/.test(navigator.userAgent)&&(!/Chrome\/|Chromium\/|Edg\//.test(navigator.userAgent)||/iPhone|iPad|iPod/.test(navigator.userAgent));
@@ -605,7 +608,7 @@ function cacheFile(url,data){
  while(cacheBytes>cacheCap&&bin.size>1){const first=bin.keys().next().value;cacheBytes-=bin.get(first).size;bin.delete(first)}
 }
 const urlFor=(key,tier)=>files[key][tier];
-function detailTier(){return compact||!gl||limit<8192?'mobile':'desktop'}
+function detailTier(){return mobileGPU||!gl||limit<8192?'mobile':'desktop'}
 async function bytesFor(url,job,priority='high',reload=false){
  if(bin.has(url)){const saved=bin.get(url);bin.delete(url);bin.set(url,saved);return saved}
  const control=new AbortController(),stop=()=>control.abort();
@@ -740,7 +743,7 @@ async function change(point=null){
      back=next;fadeStart=Math.max(started,performance.now()-360);duration=2000
    }else{drop(front);front=next;if(point)pose(point)}
    clearTimeout(busyTimer);loading=false;ready=true;$('busy').hidden=true;$('load').hidden=true;paint();
-   if(black||!gl||next.tier==='desktop')qualityDone(id,false);
+   if(black||phone||!gl||next.tier==='desktop')qualityDone(id,false);
    else {
      qualityTimer=setTimeout(()=>{if(id===req)progress('正在载入 8K 细节')},420);
      sharpen(key,place,id,job)
